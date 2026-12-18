@@ -15,8 +15,11 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Setup MSVC and Ninja environment
+      - name: Setup MSVC environment
         uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Install Ninja and pkg-config
+        run: choco install ninja pkgconfiglite -y
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -27,7 +30,7 @@ jobs:
         run: python tools/setup_repo.py
 
       - name: Configure CMake
-        run: cmake --preset x64-Clang-Release
+        run: cmake --preset x64-Clang-Release -DPKG_CONFIG_EXECUTABLE=C:/ProgramData/chocolatey/bin/pkg-config.exe
 
       - name: Build LibertyRecomp
         run: cmake --build --preset x64-Clang-Release --target LibertyRecomp
